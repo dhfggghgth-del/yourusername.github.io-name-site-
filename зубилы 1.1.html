@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Дентал-Кэа - Стоматологическая клиника</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Базовые стили */
+        :root {
+            --white: #ffffff;
+            --green: #2e8b57;
+            --dark-green: #1e6b47;
+            --black: #333333;
+            --light-gray: #f5f5f5;
+            --gray: #e0e0e0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--white);
+            color: var(--black);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Шапка сайта */
+        .header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header__inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .header__logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: var(--black);
+        }
+
+        .header__logo-img {
+            width: 50px;
+            height: 50px;
+            background-color: var(--green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            color: var(--white);
+            font-size: 24px;
+        }
+
+        .header__logo-text {
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .header__logo-text span {
+            color: var(--green);
+        }
+
+        .header__nav {
+            display: flex;
+        }
+
+        .header__nav-list {
+            display: flex;
+            list-style: none;
+        }
+
+        .header__nav-item {
+            margin-left: 25px;
+        }
+
+        .header__nav-link {
+            text-decoration: none;
+            color: var(--black);
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 5px 0;
+            position: relative;
+        }
+
+        .header__nav-link:hover {
+            color: var(--green);
+        }
+
+        .header__nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--green);
+            transition: width 0.3s;
+        }
+
+        .header__nav-link:hover::after {
+            width: 100%;
+        }
+
+        .header__nav-link--active {
+            color: var(--green);
+        }
+
+        .header__nav-link--active::after {
+            width: 100%;
+        }
+
+        .header__auth {
+            display: flex;
+            align-items: center;
+        }
+
+        .header__auth-link {
+            text-decoration: none;
+            color: var(--black);
+            font-weight: 500;
+            margin-left: 15px;
+            transition: color 0.3s;
+        }
+
+        .header__auth-link:hover {
+            color: var(--green);
+        }
+
+        .header__auth-link--button {
+            background-color: var(--green);
+            color: var(--white);
+            padding: 8px 20px;
+            border-radius: 30px;
+            transition: background-color 0.3s;
+        }
+
+        .header__auth-link--button:hover {
+            background-color: var(--dark-green);
+            color: var(--white);
+        }
+
+        .header__menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--black);
+        }
+
+        /* Баннер */
+        .banner {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .banner__title {
+            font-size: 48px;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .banner__subtitle {
+            font-size: 20px;
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .banner__button {
+            display: inline-block;
+            background-color: var(--green);
+            color: var(--white);
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 18px;
+            transition: background-color 0.3s;
+        }
+
+        .banner__button:hover {
+            background-color: var(--dark-green);
+        }
+
+        /* Секции */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section--gray {
+            background-color: var(--light-gray);
+        }
+
+        .section__title {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 50px;
+            color: var(--black);
+            position: relative;
+        }
+
+        .section__title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--green);
+        }
+
+        /* Преимущества */
+        .advantages {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .advantages__item {
+            flex: 1;
+            min-width: 250px;
+            text-align: center;
+            padding: 30px 20px;
+            background-color: var(--white);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+
+        .advantages__item:hover {
+            transform: translateY(-10px);
+        }
+
+        .advantages__icon {
+            font-size: 40px;
+            color: var(--green);
+            margin-bottom: 20px;
+        }
+
+        .advantages__title {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: var(--black);
+        }
+
+        .advantages__text {
+            color: var(--black);
+        }
+
+        /* Услуги */
+        .services {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .services__item {
+            background-color: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+
+        .services__item:hover {
+            transform: translateY(-10px);
+        }
+
+        .services__image {
+            height: 200px;
+            background-color: var(--gray);
+            background-size: cover;
+            background-position: center;
+        }
+
+        .services__content {
+            padding: 25px;
+        }
+
+        .services__title {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: var(--black);
+        }
+
+        .services__text {
+            margin-bottom: 20px;
+            color: var(--black);
+        }
+
+        .services__price {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--green);
+            margin-bottom: 15px;
+        }
+
+        .services__button {
+            display: inline-block;
+            background-color: var(--green);
+            color: var(--white);
+            padding: 10px 20px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+        .services__button:hover {
+            background-color: var(--dark-green);
+        }
+
+        /* Формы */
+        .form {
+            max-width: 500px;
+            margin: 0 auto;
+            background-color: var(--white);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .form__title {
+            text-align: center;
+            font-size: 28px;
+            margin-bottom: 30px;
+            color: var(--black);
+        }
+
+        .form__group {
+            margin-bottom: 20px;
+        }
+
+        .form__label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--black);
+        }
+
+        .form__input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--gray);
+            border-radius: 5px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .form__input:focus {
+            border-color: var(--green);
+            outline: none;
+        }
+
+        .form__button {
+            width: 100%;
+            background-color: var(--green);
+            color: var(--white);
+            border: none;
+            padding: 12px;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .form__button:hover {
+            background-color: var(--dark-green);
+        }
+
+        .form__link {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .form__link a {
+            color: var(--green);
+            text-decoration: none;
+        }
+
+        .form__link a:hover {
+            text-decoration: underline;
+        }
+
+        /* Личный кабинет */
+        .profile {
+            display: flex;
+            gap: 30px;
+        }
+
+        .profile__sidebar {
+            flex: 0 0 250px;
+            background-color: var(--white);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            padding: 20px;
+        }
+
+        .profile__user {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .profile__avatar {
+            width: 80px;
+            height: 80px;
+            background-color: var(--green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            color: var(--white);
+            font-size: 30px;
+        }
+
+        .profile__name {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--black);
+        }
+
+        .profile__menu {
+            list-style: none;
+        }
+
+        .profile__menu-item {
+            margin-bottom: 10px;
+        }
+
+        .profile__menu-link {
+            display: block;
+            padding: 10px 15px;
+            text-decoration: none;
+            color: var(--black);
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        .profile__menu-link:hover {
+            background-color: var(--light-gray);
+        }
+
+        .profile__menu-link--active {
+            background-color: var(--green);
+            color: var(--white);
+        }
+
+        .profile__content {
+            flex: 1;
+            background-color: var(--white);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            padding: 30px;
+        }
+
+        .profile__section {
+            margin-bottom: 30px;
+        }
+
+        .profile__section-title {
+            font-size: 22px;
+            margin-bottom: 20px;
+            color: var(--black);
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--gray);
+        }
+
+        .appointments {
+            display: grid;
+            gap: 20px;
+        }
+
+        .appointments__item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background-color: var(--light-gray);
+            border-radius: 5px;
+        }
+
+        .appointments__info {
+            flex: 1;
+        }
+
+        .appointments__service {
+            font-weight: 600;
+            color: var(--black);
+        }
+
+        .appointments__date {
+            color: var(--black);
+        }
+
+        .appointments__status {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .appointments__status--confirmed {
+            background-color: #e6f7ee;
+            color: var(--green);
+        }
+
+        .appointments__status--pending {
+            background-color: #fff8e6;
+            color: #ffa500;
+        }
+
+        /* Подвал */
+        .footer {
+            background-color: var(--black);
+            color: var(--white);
+            padding: 60px 0 30px;
+        }
+
+        .footer__inner {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .footer__column {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .footer__title {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: var(--white);
+        }
+
+        .footer__text {
+            margin-bottom: 15px;
+            color: #cccccc;
+        }
+
+        .footer__list {
+            list-style: none;
+        }
+
+        .footer__list-item {
+            margin-bottom: 10px;
+        }
+
+        .footer__list-link {
+            color: #cccccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer__list-link:hover {
+            color: var(--green);
+        }
+
+        .footer__social {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .footer__social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: var(--white);
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+
+        .footer__social-link:hover {
+            background-color: var(--green);
+        }
+
+        .footer__bottom {
+            margin-top: 50px;
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #cccccc;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 992px) {
+            .header__nav {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--white);
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+                padding: 20px;
+            }
+
+            .header__nav--open {
+                display: block;
+            }
+
+            .header__nav-list {
+                flex-direction: column;
+            }
+
+            .header__nav-item {
+                margin: 0 0 15px 0;
+            }
+
+            .header__menu-toggle {
+                display: block;
+            }
+
+            .banner__title {
+                font-size: 36px;
+            }
+
+            .profile {
+                flex-direction: column;
+            }
+
+            .profile__sidebar {
+                flex: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .section {
+                padding: 60px 0;
+            }
+
+            .section__title {
+                font-size: 28px;
+            }
+
+            .banner {
+                padding: 80px 0;
+            }
+
+            .banner__title {
+                font-size: 30px;
+            }
+
+            .banner__subtitle {
+                font-size: 18px;
+            }
+
+            .advantages__item {
+                flex: 100%;
+            }
+
+            .appointments__item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .appointments__status {
+                margin-top: 10px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .form {
+                padding: 30px 20px;
+            }
+
+            .services {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Дополнительные стили для списков на странице услуг */
+        .services__content ul {
+            margin: 15px 0;
+            padding-left: 20px;
+        }
+
+        .services__content li {
+            margin-bottom: 8px;
+            color: var(--black);
+        }
+    </style>
+</head>
+<body>
+    <!-- Шапка сайта -->
+    <header class="header">
+        <div class="container">
+            <div class="header__inner">
+                <a href="#" class="header__logo" data-page="home">
+                    <div class="header__logo-img">
+                        <i class="fas fa-tooth"></i>
+                    </div>
+                    <div class="header__logo-text">Дентал-<span>Кэа</span></div>
+                </a>
+                
+                <button class="header__menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                
+                <nav class="header__nav" id="mainNav">
+                    <ul class="header__nav-list">
+                        <li class="header__nav-item">
+                            <a href="#" class="header__nav-link header__nav-link--active" data-page="home">Главная</a>
+                        </li>
+                        <li class="header__nav-item">
+                            <a href="#" class="header__nav-link" data-page="services">Услуги</a>
+                        </li>
+                        <li class="header__nav-item">
+                            <a href="#" class="header__nav-link" data-page="registration">Регистрация</a>
+                        </li>
+                        <li class="header__nav-item">
+                            <a href="#" class="header__nav-link" data-page="profile">Личный кабинет</a>
+                        </li>
+                    </ul>
+                </nav>
+                
+                <div class="header__auth">
+                    <a href="#" class="header__auth-link" data-page="login">Вход</a>
+                    <a href="#" class="header__auth-link header__auth-link--button" data-page="registration">Регистрация</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Основное содержимое -->
+    <main id="mainContent">
+        <!-- Баннер -->
+        <section class="banner">
+            <div class="container">
+                <h1 class="banner__title">Здоровая улыбка на всю жизнь</h1>
+                <p class="banner__subtitle">Современная стоматология с заботой о вашем комфорте. Мы предлагаем полный спектр услуг для здоровья ваших зубов.</p>
+                <a href="#" class="banner__button" data-page="registration">Записаться на прием</a>
+            </div>
+        </section>
+
+        <!-- Преимущества -->
+        <section class="section">
+            <div class="container">
+                <h2 class="section__title">Почему выбирают нас</h2>
+                <div class="advantages">
+                    <div class="advantages__item">
+                        <div class="advantages__icon">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                        <h3 class="advantages__title">Опытные врачи</h3>
+                        <p class="advantages__text">Наши специалисты имеют многолетний опыт работы и регулярно повышают квалификацию.</p>
+                    </div>
+                    <div class="advantages__item">
+                        <div class="advantages__icon">
+                            <i class="fas fa-teeth"></i>
+                        </div>
+                        <h3 class="advantages__title">Современное оборудование</h3>
+                        <p class="advantages__text">Используем только новейшее оборудование и материалы ведущих мировых производителей.</p>
+                    </div>
+                    <div class="advantages__item">
+                        <div class="advantages__icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h3 class="advantages__title">Удобный график</h3>
+                        <p class="advantages__text">Работаем без выходных, с 9:00 до 21:00, чтобы вам было удобно посетить клинику.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Услуги (превью) -->
+        <section class="section section--gray">
+            <div class="container">
+                <h2 class="section__title">Наши услуги</h2>
+                <div class="services">
+                    <div class="services__item">
+                        <div class="services__image" style="background-image: url('https://images.unsplash.com/photo-1606811841689-23dfddce3e95?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80');"></div>
+                        <div class="services__content">
+                            <h3 class="services__title">Терапевтическая стоматология</h3>
+                            <p class="services__text">Лечение кариеса, пульпита, периодонтита и других заболеваний зубов.</p>
+                            <div class="services__price">от 2000 руб.</div>
+                            <a href="#" class="services__button" data-page="services">Подробнее</a>
+                        </div>
+                    </div>
+                    <div class="services__item">
+                        <div class="services__image" style="background-image: url('https://images.unsplash.com/photo-1629909613654-28e377c37b09?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1168&q=80');"></div>
+                        <div class="services__content">
+                            <h3 class="services__title">Ортодонтия</h3>
+                            <p class="services__text">Исправление прикуса и выравнивание зубов с помощью брекетов и элайнеров.</p>
+                            <div class="services__price">от 35000 руб.</div>
+                            <a href="#" class="services__button" data-page="services">Подробнее</a>
+                        </div>
+                    </div>
+                    <div class="services__item">
+                        <div class="services__image" style="background-image: url('https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1167&q=80');"></div>
+                        <div class="services__content">
+                            <h3 class="services__title">Протезирование</h3>
+                            <p class="services__text">Восстановление утраченных зубов с помощью современных протезов и имплантов.</p>
+                            <div class="services__price">от 15000 руб.</div>
+                            <a href="#" class="services__button" data-page="services">Подробнее</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Подвал -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__inner">
+                <div class="footer__column">
+                    <h3 class="footer__title">Дентал-Кэа</h3>
+                    <p class="footer__text">Современная стоматологическая клиника с полным спектром услуг для здоровья ваших зубов.</p>
+                    <div class="footer__social">
+                        <a href="#" class="footer__social-link">
+                            <i class="fab fa-vk"></i>
+                        </a>
+                        <a href="#" class="footer__social-link">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="footer__social-link">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="footer__social-link">
+                            <i class="fab fa-telegram"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer__column">
+                    <h3 class="footer__title">Контакты</h3>
+                    <p class="footer__text">
+                        <i class="fas fa-map-marker-alt"></i> г. Москва, ул. Стоматологическая, 15
+                    </p>
+                    <p class="footer__text">
+                        <i class="fas fa-phone"></i> +7 (495) 123-45-67
+                    </p>
+                    <p class="footer__text">
+                        <i class="fas fa-envelope"></i> info@dental-care.ru
+                    </p>
+                    <p class="footer__text">
+                        <i class="fas fa-clock"></i> Пн-Вс: 9:00-21:00
+                    </p>
+                </div>
+                <div class="footer__column">
+                    <h3 class="footer__title">Быстрые ссылки</h3>
+                    <ul class="footer__list">
+                        <li class="footer__list-item">
+                            <a href="#" class="footer__list-link" data-page="home">Главная</a>
+                        </li>
+                        <li class="footer__list-item">
+                            <a href="#" class="footer__list-link" data-page="services">Услуги</a>
+                        </li>
+                        <li class="footer__list-item">
+                            <a href="#" class="footer__list-link" data-page="registration">Регистрация</a>
+                        </li>
+                        <li class="footer__list-item">
+                            <a href="#" class="footer__list-link" data-page="profile">Личный кабинет</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p>&copy; 2023 Дентал-Кэа. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+<script>
+    // Текущая страница
+    let currentPage = 'home';
+
+    // Мобильное меню
+    document.getElementById('menuToggle').addEventListener('click', function() {
+        document.getElementById('mainNav').classList.toggle('header__nav--open');
+    });
+
+    // Навигация по сайту
+    document.addEventListener('DOMContentLoaded', function() {
+        // Обработчики для всех ссылок навигации
+        addEventListenersToAllLinks();
+    });
+
+    // Функция навигации
+    function navigateToPage(page) {
+        currentPage = page;
+        
+        // Обновляем активные ссылки в навигации
+        document.querySelectorAll('.header__nav-link').forEach(link => {
+            link.classList.remove('header__nav-link--active');
+            if (link.getAttribute('data-page') === page) {
+                link.classList.add('header__nav-link--active');
+            }
+        });
+
+        // Загружаем содержимое страницы
+        switch(page) {
+            case 'home':
+                loadHomePage();
+                break;
+            case 'services':
+                loadServicesPage();
+                break;
+            case 'registration':
+                loadRegistrationPage();
+                break;
+            case 'login':
+                loadLoginPage();
+                break;
+            case 'profile':
+                loadProfilePage();
+                break;
+        }
+    }
+
+    // Загрузка главной страницы
+    function loadHomePage() {
+        document.getElementById('mainContent').innerHTML = `
+            <section class="banner">
+                <div class="container">
+                    <h1 class="banner__title">Здоровая улыбка на всю жизнь</h1>
+                    <p class="banner__subtitle">Современная стоматология с заботой о вашем комфорте. Мы предлагаем полный спектр услуг для здоровья ваших зубов.</p>
+                    <a href="#" class="banner__button" data-page="registration">Записаться на прием</a>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="container">
+                    <h2 class="section__title">Почему выбирают нас</h2>
+                    <div class="advantages">
+                        <div class="advantages__item">
+                            <div class="advantages__icon">
+                                <i class="fas fa-user-md"></i>
+                            </div>
+                            <h3 class="advantages__title">Опытные врачи</h3>
+                            <p class="advantages__text">Наши специалисты имеют многолетний опыт работы и регулярно повышают квалификацию.</p>
+                        </div>
+                        <div class="advantages__item">
+                            <div class="advantages__icon">
+                                <i class="fas fa-teeth"></i>
+                            </div>
+                            <h3 class="advantages__title">Современное оборудование</h3>
+                            <p class="advantages__text">Используем только новейшее оборудование и материалы ведущих мировых производителей.</p>
+                        </div>
+                        <div class="advantages__item">
+                            <div class="advantages__icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <h3 class="advantages__title">Удобный график</h3>
+                            <p class="advantages__text">Работаем без выходных, с 9:00 до 21:00, чтобы вам было удобно посетить клинику.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section section--gray">
+                <div class="container">
+                    <h2 class="section__title">Наши услуги</h2>
+                    <div class="services">
+                        <div class="services__item">
+                            <div class="services__image" style="background-image: url('https://images.unsplash.com/photo-1606811841689-23dfddce3e95?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80');"></div>
+                            <div class="services__content">
+                                <h3 class="services__title">Терапевтическая стоматология</h3>
+                                <p class="services__text">Лечение кариеса, пульпита, периодонтита и других заболеваний зубов.</p>
+                                <div class="services__price">от 2000 руб.</div>
+                                <a href="#" class="services__button" data-page="services">Подробнее</a>
+                            </div>
+                        </div>
+                        <div class="services__item">
+                            <div class="services__image" style="background-image: url('https://images.unsplash.com/photo-1629909613654-28e377c37b09?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1168&q=80');"></div>
+                            <div class="services__content">
+                                <h3 class="services__title">Ортодонтия</h3>
+                                <p class="services__text">Исправление прикуса и выравнивание зубов с помощью брекетов и элайнеров.</p>
+                                <div class="services__price">от 35000 руб.</div>
+                                <a href="#" class="services__button" data-page="services">Подробнее</a>
+                            </div>
+                        </div>
+                        <div class="services__item">
+                            <div class="services__image" style="background-image: url('https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1167&q=80');"></div>
+                            <div class="services__content">
+                                <h3 class="services__title">Протезирование</h3>
+                                <p class="services__text">Восстановление утраченных зубов с помощью современных протезов и имплантов.</p>
+                                <div class="services__price">от 15000 руб.</div>
+                                <a href="#" class="services__button" data-page="services">Подробнее</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        `;
+        
+        // Добавляем обработчики для новых ссылок
+        addEventListenersToAllLinks();
+    }
+
+    // Загрузка страницы услуг
+    function loadServicesPage() {
+        document.getElementById('mainContent').innerHTML = `
+            <section class="section">
+                <div class="container">
+                    <h2 class="section__title">Наши услуги</h2>
+                    <div class="services">
+                        <div class="services__item">
+                            <div class="services__image" style="background-image: url('https://images.unsplash.com/photo-1606811841689-23dfddce3e95?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80');"></div>
+                            <div class="services__content">
+                                <h3 class="services__title">Терапевтическая стоматология</h3>
+                                <p class="services__text">Лечение кариеса, пульпита, периодонтита и других заболеваний зубов. Мы используем современные методы диагностики и лечения, чтобы сохранить ваши зубы здоровыми как можно дольше.</p>
+                                <ul>
+                                    <li>Лечение кариеса</li>
+                                    <li>Лечение пульпита</li>
+                                    <li>Лечение периодонтита</li>
+                                    <li>Реставрация зубов</li>
+                                </ul>
+                                <div class="services__price">от 2000 руб.</div>
+                                <a href="#" class="services__button" data-page="registration">Записаться</a>
+                            </div>
+                        </div>
+                        <div class="services__item">
+                            <div class="services__image" style="background-image: url('https://images.unsplash.com/photo-1629909613654-28e377c37b09?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1168&q=80');"></div>
+                            <div class="services__content">
+                                <h3 class="services__title">Ортодонтия</h3>
+                                <p class="services__text">Исправление прикуса и выравнивание зубов с помощью брекетов и элайнеров. Наши ортодонты подберут оптимальный метод лечения для достижения идеальной улыбки.</p>
+                                <ul>
+                                    <li>Брекет-системы</li>
+                                    <li>Элайнеры</li>
+                                    <li>Исправление прикуса</li>
+                                    <li>Консультация ортодонта</li>
+                                </ul>
+                                <div class="services__price">от 35000 руб.</div>
+                                <a href="#" class="services__button" data-page="registration">Записаться</a>
+                            </div>
+                        </div>
+                        <div class="services__item">
+                            <div class="services__image" style="background-image: url('https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1167&q=80');"></div>
+                            <div class="services__content">
+                                <h3 class="services__title">Протезирование</h3>
+                                <p class="services__text">Восстановление утраченных зубов с помощью современных протезов и имплантов. Мы предлагаем различные варианты протезирования в зависимости от ваших потребностей.</p>
+                                <ul>
+                                    <li>Коронки</li>
+                                    <li>Мостовидные протезы</li>
+                                    <li>Имплантация</li>
+                                    <li>Съемные протезы</li>
+                                </ul>
+                                <div class="services__price">от 15000 руб.</div>
+                                <a href="#" class="services__button" data-page="registration">Записаться</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        `;
+        
+        addEventListenersToAllLinks();
+    }
+
+    // Загрузка страницы регистрации
+    function loadRegistrationPage() {
+        document.getElementById('mainContent').innerHTML = `
+            <section class="section">
+                <div class="container">
+                    <div class="form">
+                        <h2 class="form__title">Регистрация</h2>
+                        <form id="registrationForm">
+                            <div class="form__group">
+                                <label for="name" class="form__label">Имя</label>
+                                <input type="text" id="name" class="form__input" required>
+                            </div>
+                            <div class="form__group">
+                                <label for="email" class="form__label">Email</label>
+                                <input type="email" id="email" class="form__input" required>
+                            </div>
+                            <div class="form__group">
+                                <label for="phone" class="form__label">Телефон</label>
+                                <input type="tel" id="phone" class="form__input" required>
+                            </div>
+                            <div class="form__group">
+                                <label for="password" class="form__label">Пароль</label>
+                                <input type="password" id="password" class="form__input" required>
+                            </div>
+                            <button type="submit" class="form__button">Зарегистрироваться</button>
+                        </form>
+                        <div class="form__link">
+                            <p>Уже есть аккаунт? <a href="#" id="loginLink" data-page="login">Войти</a></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        `;
+
+        // Обработчик формы регистрации
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const user = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                password: document.getElementById('password').value
+            };
+            
+            // Сохраняем пользователя в localStorage
+            localStorage.setItem('user', JSON.stringify(user));
+            localStorage.setItem('isLoggedIn', 'true');
+            
+            alert('Регистрация прошла успешно!');
+            navigateToPage('profile');
+        });
+
+        addEventListenersToAllLinks();
+    }
+
+    // Загрузка страницы входа
+    function loadLoginPage() {
+        document.getElementById('mainContent').innerHTML = `
+            <section class="section">
+                <div class="container">
+                    <div class="form">
+                        <h2 class="form__title">Вход</h2>
+                        <form id="loginForm">
+                            <div class="form__group">
+                                <label for="loginEmail" class="form__label">Email</label>
+                                <input type="email" id="loginEmail" class="form__input" required>
+                            </div>
+                            <div class="form__group">
+                                <label for="loginPassword" class="form__label">Пароль</label>
+                                <input type="password" id="loginPassword" class="form__input" required>
+                            </div>
+                            <button type="submit" class="form__button">Войти</button>
+                        </form>
+                        <div class="form__link">
+                            <p>Нет аккаунта? <a href="#" id="registerLink" data-page="registration">Зарегистрироваться</a></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        `;
+
+        // Обработчик формы входа
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const storedUser = JSON.parse(localStorage.getItem('user'));
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            if (storedUser && storedUser.email === email && storedUser.password === password) {
+                localStorage.setItem('isLoggedIn', 'true');
+                alert('Вход выполнен успешно!');
+                navigateToPage('profile');
+            } else {
+                alert('Неверный email или пароль!');
+            }
+        });
+
+        addEventListenersToAllLinks();
+    }
+
+    // Загрузка страницы личного кабинета
+    function loadProfilePage() {
+        const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+        const user = JSON.parse(localStorage.getItem('user'));
+        
+        if (!isLoggedIn || !user) {
+            alert('Пожалуйста, войдите в систему');
+            navigateToPage('login');
+            return;
+        }
+
+        document.getElementById('mainContent').innerHTML = `
+            <section class="section">
+                <div class="container">
+                    <div class="profile">
+                        <div class="profile__sidebar">
+                            <div class="profile__user">
+                                <div class="profile__avatar">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <h3 class="profile__name">${user.name}</h3>
+                            </div>
+                            <ul class="profile__menu">
+                                <li class="profile__menu-item">
+                                    <a href="#" class="profile__menu-link profile__menu-link--active">Мои записи</a>
+                                </li>
+                                <li class="profile__menu-item">
+                                    <a href="#" class="profile__menu-link">Личные данные</a>
+                                </li>
+                                <li class="profile__menu-item">
+                                    <a href="#" class="profile__menu-link">История посещений</a>
+                                </li>
+                                <li class="profile__menu-item">
+                                    <a href="#" class="profile__menu-link" id="logoutLink">Выйти</a>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="profile__content">
+                            <div class="profile__section">
+                                <h3 class="profile__section-title">Мои записи</h3>
+                                <div class="appointments">
+                                    <div class="appointments__item">
+                                        <div class="appointments__info">
+                                            <div class="appointments__service">Консультация стоматолога</div>
+                                            <div class="appointments__date">15 ноября 2023, 14:00</div>
+                                        </div>
+                                        <div class="appointments__status appointments__status--confirmed">Подтверждена</div>
+                                    </div>
+                                    <div class="appointments__item">
+                                        <div class="appointments__info">
+                                            <div class="appointments__service">Лечение кариеса</div>
+                                            <div class="appointments__date">20 ноября 2023, 10:30</div>
+                                        </div>
+                                        <div class="appointments__status appointments__status--pending">Ожидание</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="profile__section">
+                                <h3 class="profile__section-title">Личные данные</h3>
+                                <p><strong>Имя:</strong> ${user.name}</p>
+                                <p><strong>Email:</strong> ${user.email}</p>
+                                <p><strong>Телефон:</strong> ${user.phone}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        `;
+
+        // Обработчик выхода
+        document.getElementById('logoutLink').addEventListener('click', function(e) {
+            e.preventDefault();
+            localStorage.setItem('isLoggedIn', 'false');
+            alert('Вы вышли из системы');
+            navigateToPage('home');
+        });
+
+        addEventListenersToAllLinks();
+    }
+
+    // Добавление обработчиков событий ко всем ссылкам
+    function addEventListenersToAllLinks() {
+        document.querySelectorAll('[data-page]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const page = this.getAttribute('data-page');
+                navigateToPage(page);
+            });
+        });
+    }
+</script>
